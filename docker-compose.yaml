@@ -1,0 +1,35 @@
+services:
+  sandbox:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: secure-sandbox
+    container_name: dev-sandbox
+    user: sandboxuser
+    # network_mode: none # Temporarily commented to allow network access
+    networks:
+      - sandbox-network
+    dns:
+      - 8.8.8.8
+      - 8.8.4.4
+    environment:
+      - NPM_CONFIG_CACHE=/tmp/npm-cache
+    mem_limit: 512m
+    cpus: 0.5
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /app/repos
+    ports:
+      - "3000:3000"
+    stdin_open: true
+    tty: true
+    command: ["/bin/bash"]
+
+networks:
+  sandbox-network:
+    driver: bridge
