@@ -9,7 +9,7 @@ RUN apt-get update && \
     apt-get install -y curl && \
     apt-get remove -y nodejs npm && \
     # Install Node.js 18 (LTS) from nodesource
-    curl -fsSL https://deb.nodesource.com/setup_22.x | bash - && \
+    curl -fsSL https://deb.nodesource.com/setup_20.x | bash - && \
     apt-get install -y \
     nodejs \
     git \
@@ -36,6 +36,14 @@ RUN mkdir /tmp/npm-cache && \
 
 # Switch to non-root user
 USER sandboxuser
+
+# RUN git clone https://github.com/xa2da3/react-sneakers-app.git /app/repos/
+
+# WORKDIR /app/repos/react-sneakers-app
+
+# RUN git clone https://github.com/xa2da3/react-sneakers-app.git .
+
+# RUN npm i
 
 # Set default command to an interactive shell
 CMD ["/bin/bash"]

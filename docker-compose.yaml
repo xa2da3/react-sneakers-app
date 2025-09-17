@@ -14,7 +14,7 @@ services:
       - 8.8.4.4
     environment:
       - NPM_CONFIG_CACHE=/tmp/npm-cache
-    mem_limit: 512m
+    mem_limit: 2048m
     cpus: 0.5
     cap_drop:
       - ALL
